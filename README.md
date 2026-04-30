@@ -16,6 +16,8 @@ using a Node.js backend and a React Native front end.
 - Node.js
 - TypeScript
 - Google Gemini
+- react-native-chart-kit
+- react-native-svg
 
 ## Use of AI
 Google Gemini was used to better architect the app and to help understand complex
@@ -28,3 +30,4 @@ concepts that can be difficult to learn through standard resources.
 4. Created the React Native app.
 5. Built the code to access the Node.js API
 6. Build the React Native front-end.
+7. Created a graph to show future dividend earnings.
