@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { StyleSheet, Text, View, TextInput, TouchableOpacity, ActivityIndicator, SafeAreaView, Keyboard, Touchable } from 'react-native';
 import { fetchTickerData, DividendData } from './src/api/client';
+import { DividendChart } from './src/components/DividendChart';
+
 
 export default function App() {
   const [searchInput, setSearchInput] = useState('');
@@ -54,18 +56,27 @@ export default function App() {
 
         {/* Success Data State */ }
         {tickerData && (
-          <View style={styles.card}>
-            <Text style={styles.symbol}>{tickerData.symbol}</Text>
-            <View style={styles.dataRow}>
-              <Text style={styles.label}>Current Price:</Text>
-              <Text style={styles.value}>${tickerData.price.toFixed(2)}</Text>
+          <>
+            <View style={styles.card}>
+              <Text style={styles.symbol}>{tickerData.symbol}</Text>
+              <View style={styles.dataRow}>
+                <Text style={styles.label}>Current Price:</Text>
+                <Text style={styles.value}>${tickerData.price.toFixed(2)}</Text>
+              </View>
+              <View style={styles.dataRow}>
+                <Text style={styles.label}>Annual Yield:</Text>
+                <Text style={styles.value}>{tickerData.yield.toFixed(2)}%</Text>
+              </View>
+              <Text style={styles.timeStamp}>Last Updated: {new Date(tickerData.lastUpdated).toLocaleTimeString()}</Text>
             </View>
-            <View style={styles.dataRow}>
-              <Text style={styles.label}>Annual Yield:</Text>
-              <Text style={styles.value}>{tickerData.yield.toFixed(2)}%</Text>
-            </View>
-            <Text style={styles.timeStamp}>Last Updated: {new Date(tickerData.lastUpdated).toLocaleTimeString()}</Text>
-          </View>
+
+            {/* Render the graph */}
+            <DividendChart
+              initialInvestment={10000}
+              annualYield={tickerData.yield}
+              monthlyContribution={500}
+            />
+          </>
         )}
       </View>
     </SafeAreaView>
