@@ -6,7 +6,7 @@ export interface DividendData {
     lastUpdated: number;
 }
 
-const BASE_URL = '${process.env.EXPO_PUBLIC_API_URL}/api/ticker';
+const BASE_URL = `${process.env.EXPO_PUBLIC_API_URL}/api/ticker`;
 
 export const fetchTickerData = async (symbol: string): Promise<DividendData> => {
     try {
