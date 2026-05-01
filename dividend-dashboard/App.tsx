@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { StyleSheet, Text, View, TextInput, TouchableOpacity, ActivityIndicator, SafeAreaView, Keyboard, Touchable } from 'react-native';
+import { StyleSheet, Text, View, TextInput, TouchableOpacity, ActivityIndicator, SafeAreaView, Keyboard, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
 import { fetchTickerData, DividendData } from './src/api/client';
 import { DividendChart } from './src/components/DividendChart';
 
@@ -9,6 +9,9 @@ export default function App() {
   const [tickerData, setTickerData] = useState<DividendData | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [initialInvestment, setInitialInvestment] = useState('10000');
+  const [monthlyContribution, setMonthlyContribution] = useState('500');
+
 
   const handleSearch = async () => {
     if (!searchInput.trim()) return;
@@ -31,54 +34,84 @@ export default function App() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.content}>
-        <Text style={styles.header}>Dividend Tracker</Text>
+      <KeyboardAvoidingView style={styles.keyboardAvoid} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps='handled'>
 
-        <View style={styles.searchContainer}>
-          <TextInput
-            style={styles.input}
-            placeholder='Enter Ticker (e.g. SCHD)'
-            value={searchInput}
-            onChangeText={setSearchInput}
-            autoCapitalize='characters'
-            autoCorrect={false}
-          />
-          <TouchableOpacity style={styles.button} onPress={handleSearch}>
-            <Text style={styles.buttonText}>Search</Text>
-          </TouchableOpacity>
-        </View>
+          <Text style={styles.header}>Dividend Tracker</Text>
 
-        { /*Loading State */ }
-        {isLoading && <ActivityIndicator size='large' color='#0000ff' style={styles.loader} />}
-
-        { /*Error State */ }
-        {error && <Text style={styles.errorText}>{error}</Text>}
-
-        {/* Success Data State */ }
-        {tickerData && (
-          <>
-            <View style={styles.card}>
-              <Text style={styles.symbol}>{tickerData.symbol}</Text>
-              <View style={styles.dataRow}>
-                <Text style={styles.label}>Current Price:</Text>
-                <Text style={styles.value}>${tickerData.price.toFixed(2)}</Text>
-              </View>
-              <View style={styles.dataRow}>
-                <Text style={styles.label}>Annual Yield:</Text>
-                <Text style={styles.value}>{tickerData.yield.toFixed(2)}%</Text>
-              </View>
-              <Text style={styles.timeStamp}>Last Updated: {new Date(tickerData.lastUpdated).toLocaleTimeString()}</Text>
-            </View>
-
-            {/* Render the graph */}
-            <DividendChart
-              initialInvestment={10000}
-              annualYield={tickerData.yield}
-              monthlyContribution={500}
+          <View style={styles.searchContainer}>
+            <TextInput
+              style={styles.input}
+              placeholder='Enter Ticker (e.g. SCHD)'
+              value={searchInput}
+              onChangeText={setSearchInput}
+              autoCapitalize='characters'
+              autoCorrect={false}
             />
-          </>
-        )}
-      </View>
+            <TouchableOpacity style={styles.button} onPress={handleSearch}>
+              <Text style={styles.buttonText}>Search</Text>
+            </TouchableOpacity>
+          </View>
+
+          { /*Loading State */ }
+          {isLoading && <ActivityIndicator size='large' color='#0000ff' style={styles.loader} />}
+
+          { /*Error State */ }
+          {error && <Text style={styles.errorText}>{error}</Text>}
+
+          {/* Success Data State */ }
+          {tickerData && (
+            <>
+              <View style={styles.card}>
+                <Text style={styles.symbol}>{tickerData.symbol}</Text>
+                <View style={styles.dataRow}>
+                  <Text style={styles.label}>Current Price:</Text>
+                  <Text style={styles.value}>${tickerData.price.toFixed(2)}</Text>
+                </View>
+                <View style={styles.dataRow}>
+                  <Text style={styles.label}>Annual Yield:</Text>
+                  <Text style={styles.value}>{tickerData.yield.toFixed(2)}%</Text>
+                </View>
+                <Text style={styles.timeStamp}>Last Updated: {new Date(tickerData.lastUpdated).toLocaleTimeString()}</Text>
+              </View>
+
+              {/* Investment Settings Card */}
+              <View style={styles.settingsCard}>
+                <Text style={styles.settingsTitle}>Portfolio Variables</Text>
+
+                <View style={styles.inputRow}>
+                  <Text style={styles.inputLabel}>Initial Investment ($):</Text>
+                  <TextInput
+                    style={styles.numericInput}
+                    keyboardType="numeric"
+                    value={initialInvestment}
+                    onChangeText={setInitialInvestment}
+                    returnKeyType="done"
+                  />
+                </View>
+
+                <View style={styles.inputRow}>
+                  <Text style={styles.inputLabel}>Monthly Contribution ($):</Text>
+                  <TextInput
+                    style={styles.numericInput}
+                    keyboardType="numeric"
+                    value={monthlyContribution}
+                    onChangeText={setMonthlyContribution}
+                    returnKeyType="done"
+                  />
+                </View>
+              </View>
+
+              {/* Render the graph */}
+              <DividendChart
+                initialInvestment={Number(initialInvestment) || 0}
+                annualYield={tickerData.yield}
+                monthlyContribution={Number(monthlyContribution) || 0}
+              />
+            </>
+          )}
+        </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
@@ -88,9 +121,13 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#f5f5f5',
   },
-  content: {
+  keyboardAvoid: {
+    flex: 1,
+  },
+  scrollContent: {
     padding: 20,
-    marginTop: 40,
+    paddingBottom: 40,
+    marginTop: 10,
   },
   header: {
     fontSize: 28,
@@ -169,5 +206,42 @@ const styles = StyleSheet.create({
     color: '#999',
     marginTop: 15,
     textAlign: 'right',
+  },
+  settingsCard: {
+    backgroundColor: '#fff',
+    padding: 15,
+    borderRadius: 12,
+    marginTop: 20,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.1,
+    shadowRadius: 2,
+    elevation: 2,
+  },
+  settingsTitle: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    marginBottom: 15,
+    color: '#333',
+  },
+  inputRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 10,
+  },
+  inputLabel: {
+    fontSize: 16,
+    color: '#555',
+  },
+  numericInput: {
+    borderWidth: 1,
+    borderColor: '#ccc',
+    borderRadius: 6,
+    padding: 10,
+    width: 100,
+    textAlign: 'right',
+    fontSize: 16,
+    backgroundColor: '#fafafa',
   }
 });

@@ -20,7 +20,7 @@ export const DividendChart: React.FC<DividendChartProps> = ({ initialInvestment,
     // Format data for the Chart Kit library
     const chartData = {
         // We only want to show lables for every 2 years to prevent overcrowding the X-axis
-        labels: projectionData.map(p => p.year % 2 === 0 ? 'Yr ${p.year' : ''),
+        labels: projectionData.map(p => p.year % 2 === 0 ? `Yr ${p.year}` : ''),
         datasets: [
             {
                 // Graph the growth of the passive income itself
@@ -42,7 +42,7 @@ export const DividendChart: React.FC<DividendChartProps> = ({ initialInvestment,
 
             <LineChart
                 data={chartData}
-                width={screenWidth}
+                width={screenWidth - 10}
                 height={220}
                 yAxisLabel='$'
                 yAxisInterval={1}
