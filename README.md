@@ -1,33 +1,25 @@
-# DIVIDEND TRACKER
+# Dividend Tracker: Full-Stack Financial Dashboard
 
-This is a React Native Expo app that tracks the dividends of stocks.
+## Overview
+Dividend Tracker is a full-stack, cross-platform mobile application built to visualize stock dividend histories and financial data. The architecture focuses on secure data fetching and performant data visualization, utilizing a React Native mobile frontend and a dedicated Node.js proxy server.
 
-It was written with the help Google Gemini.
+## Architecture & Security
+To ensure the security of third-party API credentials and reduce the processing load on the mobile client, this application implements a Node.js proxy server. The mobile client never interacts with the Alpha Vantage API directly; instead, it requests formatted data sets from the custom backend, demonstrating a secure, production-ready approach to mobile-API architecture.
 
-It is an exercise in creating a React Native Expo app that accesses a third-party API
-using a Node.js backend and a React Native front end.
+## Tech Stack
 
-## 3rd Party API
-- Alpha Advantage: www.alphavantage.co
+| Domain | Technology | Purpose |
+| :--- | :--- | :--- |
+| **Frontend** | React Native, Expo | Cross-platform mobile UI deployment |
+| **Backend** | Node.js | Proxy server for secure API key management and data formatting |
+| **Language** | TypeScript | Strict type-safety across both client and server |
+| **Data Viz** | `react-native-chart-kit`, `react-native-svg` | Rendering responsive, interactive financial charts |
+| **External API** | [Alpha Vantage](https://www.alphavantage.co/) | Real-time and historical financial data sourcing |
 
-## Technologies Used
-- React Native
-- Expo
-- Node.js
-- TypeScript
-- Google Gemini
-- react-native-chart-kit
-- react-native-svg
+## AI-Assisted Development Workflow
+This project was developed using modern, AI-assisted engineering practices. Google Gemini was utilized as a pair-programming partner to validate architectural decisions, debug complex state flows, and accelerate the implementation of advanced React Native concepts.
 
-## Use of AI
-Google Gemini was used to better architect the app and to help understand complex
-concepts that can be difficult to learn through standard resources.
-
-## Log
-1. Built the server using Node.js and mock investment data.
-2. Created a .env file to contain the Alpha Advantage API key.
-3. Fetched real data from Alpha Advantage.
-4. Created the React Native app.
-5. Built the code to access the Node.js API
-6. Build the React Native front-end.
-7. Created a graph to show future dividend earnings.
+## Core Features
+* **Secure Data Pipeline:** A decoupled Node.js backend handles all direct communication with the Alpha Vantage API.
+* **Financial Data Visualization:** Dynamic, responsive charting of dividend histories utilizing SVG rendering.
+* **Cross-Platform Consistency:** Unified mobile experience across iOS and Android via the Expo framework.
