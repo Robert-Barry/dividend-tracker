@@ -1,5 +1,6 @@
 # Dividend Tracker: Full-Stack Financial Dashboard
-<img width="196" height="400" alt="dividend-1" src="https://github.com/user-attachments/assets/8916297e-9735-46dc-86bc-b16043bf39da" />
+<img width="400" height="820" alt="dividend-1a" src="https://github.com/user-attachments/assets/fcd01f5e-b0fb-44ea-9ed9-c2e22fc0d7d7" />
+
 ## Overview
 Dividend Tracker is a full-stack, cross-platform mobile application built to visualize stock dividend histories and financial data. The architecture focuses on secure data fetching and performant data visualization, utilizing a React Native mobile frontend and a dedicated Node.js proxy server.
 
