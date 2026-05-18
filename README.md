@@ -1,6 +1,6 @@
 # Dividend Tracker: Full-Stack Financial Dashboard
 
-<img width="300" height="615" alt="dividend-1a" src="https://github.com/user-attachments/assets/aedd122b-309b-4081-9c19-34de86423d7b" style="margin-right: 20px" />
+<img width="300" height="615" alt="dividend-1a" src="https://github.com/user-attachments/assets/aedd122b-309b-4081-9c19-34de86423d7b" />&emsp;
 <img width="300" height="615" alt="dividend-2a" src="https://github.com/user-attachments/assets/25ad382f-47c6-4e64-8bb9-d30f15c3e4cd" />
 
 ## Overview
