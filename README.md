@@ -4,7 +4,7 @@
 <img width="300" height="615" alt="dividend-2a" src="https://github.com/user-attachments/assets/25ad382f-47c6-4e64-8bb9-d30f15c3e4cd" />
 
 ## Overview
-Dividend Tracker is a full-stack, cross-platform mobile application built to visualize stock dividend histories and financial data. The architecture focuses on secure data fetching and performant data visualization, utilizing a React Native mobile frontend and a dedicated Node.js proxy server.
+Dividend Tracker is a full-stack, cross-platform mobile application built to visualize stock dividend histories and financial data. The architecture focuses on secure data fetching and performant data visualization, utilizing a React Native mobile frontend and a dedicated Node.js proxy server. This project is structured as a monorepo, housing both the React Native mobile client and the Node.js proxy server in a single repository for streamlined version control and deployment.
 
 ## Architecture & Security
 To ensure the security of third-party API credentials and reduce the processing load on the mobile client, this application implements a Node.js proxy server. The mobile client never interacts with the Alpha Vantage API directly; instead, it requests formatted data sets from the custom backend, demonstrating a secure, production-ready approach to mobile-API architecture.
